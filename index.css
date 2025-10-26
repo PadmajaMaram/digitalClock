@@ -1,0 +1,62 @@
+/* 🌆 Full-page background setup */
+body {
+  margin: 0; /* Remove default page margin */
+  height: 100vh; /* Full viewport height */
+  display: flex; /* Use flexbox to center content */
+  justify-content: center; /* Horizontally center */
+  align-items: center; /* Vertically center */
+  background: url("image.png") no-repeat center center/cover; /* Fullscreen background image */
+  font-family: "Poppins", sans-serif; /* Modern sans-serif font */
+  overflow: hidden; /* Hide scrollbars if background image exceeds viewport */
+}
+
+/* 🕒 Center the clock container */
+.digital-clock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 💖 Stylish glowing clock text */
+#clock {
+  font-size: 4em; /* Large readable digits */
+  letter-spacing: 2px; /* Slight spacing between characters */
+  padding: 25px 50px; /* Padding around clock text */
+  border-radius: 20px; /* Rounded edges (invisible here, but keeps smooth structure) */
+
+  /* 🎨 Gradient blush color for digits */
+  background: linear-gradient(45deg, #ff9a9e, #fbc2eb, #fcb69f);
+  -webkit-background-clip: text; /* Clip gradient to text area */
+  -webkit-text-fill-color: transparent; /* Make text show only gradient (transparent fill) */
+
+  /* ✨ Blush glow around numbers */
+  text-shadow: 0 0 20px rgba(255, 182, 193, 0.8),
+    0 0 40px rgba(255, 105, 180, 0.6);
+
+  /* 🔄 Animate glowing effect for a soft pulsing glow */
+  animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+/* 🌟 Smooth fade-in effect when page loads */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9); /* Slightly smaller at start */
+  }
+  to {
+    opacity: 1;
+    transform: scale(1); /* Return to normal size */
+  }
+}
+
+/* 💡 Pulse animation to make the glow gently change over time */
+@keyframes glowPulse {
+  from {
+    text-shadow: 0 0 10px rgba(255, 182, 193, 0.6),
+      0 0 20px rgba(255, 105, 180, 0.5), 0 0 30px rgba(255, 20, 147, 0.4);
+  }
+  to {
+    text-shadow: 0 0 15px rgba(255, 182, 193, 0.8),
+      0 0 30px rgba(255, 105, 180, 0.7), 0 0 45px rgba(255, 20, 147, 0.6);
+  }
+}
